@@ -1,0 +1,82 @@
+{
+  "name": "CrystalCaves",
+  "version": "1.0",
+  "items": [
+    {
+      "key": "crystal_shard",
+      "name": "Crystal Shard",
+      "type": "material",
+      "desc": "Hums with strange energy.",
+      "sprite": ["..a..", ".aca.", ".aca.", "aacaa", ".aaa."],
+      "palette": { "a": "#7ae8ff", "c": "#ffffff" }
+    },
+    {
+      "key": "crystal_blade",
+      "name": "Crystal Blade",
+      "type": "melee",
+      "dmg": 19,
+      "speed": 13,
+      "crit": 9,
+      "maxStack": 1,
+      "rarity": 2,
+      "desc": "Sings when it swings.",
+      "sprite": ["....aa", "...ac.", "..ac..", ".ac...", "bc....", "cb...."],
+      "palette": { "a": "#7ae8ff", "c": "#ffffff", "b": "#3a5a7a" }
+    },
+    {
+      "key": "crystal_staff",
+      "name": "Crystal Staff",
+      "type": "magic",
+      "dmg": 21,
+      "mana": 8,
+      "speed": 16,
+      "projectile": "spark",
+      "maxStack": 1,
+      "rarity": 2,
+      "desc": "Fires a bolt of pure light.",
+      "sprite": ["....aa", "....aa", "...c..", "..c...", ".c....", "c....."],
+      "palette": { "a": "#7ae8ff", "c": "#8a6a4a" }
+    },
+    {
+      "key": "crystal_block_item",
+      "name": "Crystal Block",
+      "type": "block",
+      "tile": "crystal_block",
+      "desc": "A glowing building block."
+    }
+  ],
+  "tiles": [
+    {
+      "key": "crystal_block",
+      "name": "Crystal Block",
+      "solid": true,
+      "hardness": 40,
+      "light": 7,
+      "color": "#7ae8ff"
+    }
+  ],
+  "recipes": [
+    { "out": "crystal_shard", "n": 3, "station": "furnace", "in": [["glass", 2], ["sapphire", 1]] },
+    { "out": "crystal_blade", "n": 1, "station": "anvil", "in": [["crystal_shard", 8], ["silver_bar", 5]] },
+    { "out": "crystal_staff", "n": 1, "station": "anvil", "in": [["crystal_shard", 10], ["wood", 5]] },
+    { "out": "crystal_block_item", "n": 4, "station": "furnace", "in": [["crystal_shard", 1], ["stone", 4]] }
+  ],
+  "enemies": [
+    {
+      "key": "crystal_critter",
+      "name": "Crystal Critter",
+      "ai": "hopper",
+      "hp": 40,
+      "dmg": 14,
+      "speed": 3.4,
+      "w": 1.4,
+      "h": 1.1,
+      "light": 4,
+      "coins": 60,
+      "drops": [{ "item": "CrystalCaves:crystal_shard", "min": 1, "max": 2, "chance": 0.8 }],
+      "spawn": { "biomes": ["any"], "layer": "cavern", "time": "any", "weight": 5 },
+      "sprite": ["..aa..", ".acca.", "aceeca", "aaaaaa", ".b..b."],
+      "palette": { "a": "#7ae8ff", "c": "#ffffff", "e": "#1a1a2a", "b": "#3a5a7a" }
+    }
+  ]
+}

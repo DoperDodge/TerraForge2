@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>TerraForge 2</title>
+<link rel="stylesheet" href="/client/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="game"></canvas>
+
+<div id="ui">
+  <!-- ======================= TITLE / AUTH ======================= -->
+  <div class="screen" id="screen-auth">
+    <div class="logo">TERRAFORGE<span class="logo2">II</span></div>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Sign In</button>
+        <button class="tab" data-tab="register">Create Account</button>
+      </div>
+      <input id="auth-user" placeholder="Username" maxlength="20" autocomplete="username">
+      <input id="auth-pass" type="password" placeholder="Password" maxlength="64" autocomplete="current-password">
+      <div class="error" id="auth-error"></div>
+      <button class="big" id="auth-go">Sign In</button>
+      <div class="hint">Your characters, worlds and mods are saved to your account.</div>
+    </div>
+    <div class="footer">TerraForge 2 — a free fan-made sandbox adventure</div>
+  </div>
+
+  <!-- ======================= MAIN MENU ======================= -->
+  <div class="screen hidden" id="screen-main">
+    <div class="logo">TERRAFORGE<span class="logo2">II</span></div>
+    <div class="menu-buttons">
+      <button class="menu-btn" id="btn-play">Play</button>
+      <button class="menu-btn" id="btn-join">Join World</button>
+      <button class="menu-btn" id="btn-mods">Mods</button>
+      <button class="menu-btn" id="btn-settings">Settings</button>
+      <button class="menu-btn" id="btn-credits">Credits</button>
+      <button class="menu-btn small" id="btn-logout">Sign Out</button>
+    </div>
+    <div class="footer" id="main-footer"></div>
+  </div>
+
+  <!-- ======================= CHARACTER SELECT ======================= -->
+  <div class="screen hidden" id="screen-chars">
+    <h2>Select Character</h2>
+    <div class="list" id="char-list"></div>
+    <div class="row">
+      <button class="menu-btn small" id="btn-char-new">New Character</button>
+      <button class="menu-btn small back" data-back="screen-main">Back</button>
+    </div>
+  </div>
+
+  <!-- ======================= CHARACTER CREATE ======================= -->
+  <div class="screen hidden" id="screen-charnew">
+    <h2>Create Character</h2>
+    <div class="charnew">
+      <canvas id="char-preview" width="192" height="240"></canvas>
+      <div class="char-opts">
+        <input id="char-name" placeholder="Name" maxlength="20">
+        <div class="opt-row"><span>Hair Style</span><button data-opt="hair" data-d="-1">&lt;</button><span id="v-hair">1</span><button data-opt="hair" data-d="1">&gt;</button></div>
+        <div class="opt-row"><span>Hair Color</span><button data-opt="hairColor" data-d="-1">&lt;</button><span class="swatch" id="v-hairColor"></span><button data-opt="hairColor" data-d="1">&gt;</button></div>
+        <div class="opt-row"><span>Skin</span><button data-opt="skin" data-d="-1">&lt;</button><span class="swatch" id="v-skin"></span><button data-opt="skin" data-d="1">&gt;</button></div>
+        <div class="opt-row"><span>Shirt</span><button data-opt="shirt" data-d="-1">&lt;</button><span class="swatch" id="v-shirt"></span><button data-opt="shirt" data-d="1">&gt;</button></div>
+        <div class="opt-row"><span>Pants</span><button data-opt="pants" data-d="-1">&lt;</button><span class="swatch" id="v-pants"></span><button data-opt="pants" data-d="1">&gt;</button></div>
+        <div class="opt-row"><span>Eyes</span><button data-opt="eyes" data-d="-1">&lt;</button><span class="swatch" id="v-eyes"></span><button data-opt="eyes" data-d="1">&gt;</button></div>
+        <button class="menu-btn small" id="btn-char-random">Randomize</button>
+      </div>
+    </div>
+    <div class="error" id="charnew-error"></div>
+    <div class="row">
+      <button class="menu-btn small" id="btn-char-create">Create</button>
+      <button class="menu-btn small back" data-back="screen-chars">Back</button>
+    </div>
+  </div>
+
+  <!-- ======================= WORLD SELECT ======================= -->
+  <div class="screen hidden" id="screen-worlds">
+    <h2>Select World</h2>
+    <div class="list" id="world-list"></div>
+    <div class="row">
+      <button class="menu-btn small" id="btn-world-new">New World</button>
+      <button class="menu-btn small back" data-back="screen-chars">Back</button>
+    </div>
+  </div>
+
+  <!-- ======================= WORLD CREATE ======================= -->
+  <div class="screen hidden" id="screen-worldnew">
+    <h2>Create World</h2>
+    <div class="panel wide">
+      <input id="world-name" placeholder="World name" maxlength="24">
+      <div class="opt-row"><span>Size</span>
+        <div class="seg" id="world-size">
+          <button data-v="small" class="active">Small</button>
+          <button data-v="medium">Medium</button>
+          <button data-v="large">Large</button>
+        </div>
+      </div>
+      <div class="opt-row"><span>Visibility</span>
+        <div class="seg" id="world-vis">
+          <button data-v="private">Private</button>
+          <button data-v="code" class="active">Invite Code</button>
+          <button data-v="public">Public</button>
+        </div>
+      </div>
+      <input id="world-seed" placeholder="Seed (optional)" maxlength="32">
+      <div class="modpick" id="world-mods"></div>
+      <div class="error" id="worldnew-error"></div>
+    </div>
+    <div class="row">
+      <button class="menu-btn small" id="btn-world-create">Create</button>
+      <button class="menu-btn small back" data-back="screen-worlds">Back</button>
+    </div>
+  </div>
+
+  <!-- ======================= JOIN ======================= -->
+  <div class="screen hidden" id="screen-join">
+    <h2>Join World</h2>
+    <div class="panel">
+      <input id="join-code" placeholder="Invite code (e.g. AB12CD)" maxlength="6" style="text-transform:uppercase">
+      <button class="big" id="btn-join-code">Join by Code</button>
+      <div class="error" id="join-error"></div>
+    </div>
+    <h3>Public Worlds</h3>
+    <div class="list" id="public-list"></div>
+    <div class="row"><button class="menu-btn small back" data-back="screen-main">Back</button></div>
+  </div>
+
+  <!-- ======================= MODS ======================= -->
+  <div class="screen hidden" id="screen-mods">
+    <h2>Mod Library</h2>
+    <div class="hint">Mods add items, blocks, recipes and enemies. Worlds remember their mods —
+      everyone who joins needs the same set (they are offered automatically).</div>
+    <div class="list" id="mod-list"></div>
+    <div class="panel wide">
+      <textarea id="mod-json" rows="6" placeholder='Paste a mod .json here — or click "Load Example"'></textarea>
+      <div class="error" id="mod-error"></div>
+      <div class="row">
+        <button class="menu-btn small" id="btn-mod-add">Add to Library</button>
+        <button class="menu-btn small" id="btn-mod-example">Load Example</button>
+        <button class="menu-btn small back" data-back="screen-main">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= SETTINGS ======================= -->
+  <div class="screen hidden" id="screen-settings">
+    <h2>Settings</h2>
+    <div class="panel">
+      <div class="opt-row"><span>Music</span><input type="range" id="set-music" min="0" max="100" value="60"></div>
+      <div class="opt-row"><span>Sounds</span><input type="range" id="set-sfx" min="0" max="100" value="80"></div>
+      <div class="opt-row"><span>Zoom</span>
+        <div class="seg" id="set-zoom">
+          <button data-v="2">Far</button>
+          <button data-v="3" class="active">Normal</button>
+          <button data-v="4">Close</button>
+        </div>
+      </div>
+      <div class="opt-row"><span>Particles</span>
+        <div class="seg" id="set-particles">
+          <button data-v="1" class="active">On</button>
+          <button data-v="0">Off</button>
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="menu-btn small back" data-back="screen-main">Back</button></div>
+  </div>
+
+  <!-- ======================= CREDITS ======================= -->
+  <div class="screen hidden" id="screen-credits">
+    <h2>Credits</h2>
+    <div class="panel wide credits">
+      <p><b>TerraForge 2</b></p>
+      <p>An original fan-made 2D sandbox adventure,<br>inspired by the classics of the genre.</p>
+      <p>Code, pixel art &amp; music — generated with Claude</p>
+      <p>Made for DoperDodge</p>
+    </div>
+    <div class="row"><button class="menu-btn small back" data-back="screen-main">Back</button></div>
+  </div>
+
+  <!-- ======================= LOADING ======================= -->
+  <div class="screen hidden" id="screen-loading">
+    <h2 id="loading-text">Generating world...</h2>
+    <div class="loadbar"><div id="loadbar-fill"></div></div>
+  </div>
+
+  <!-- ======================= IN-GAME DOM ======================= -->
+  <div id="game-ui" class="hidden">
+    <div id="inv-panel" class="hidden">
+      <div class="inv-section"><div class="inv-title">Inventory</div><div id="inv-grid"></div></div>
+      <div class="inv-side">
+        <div class="inv-title">Equipment</div>
+        <div id="equip-grid"></div>
+        <div class="inv-title">Crafting <label class="mini"><input type="checkbox" id="craft-all">show all</label></div>
+        <div id="craft-list"></div>
+      </div>
+      <div class="inv-section hidden" id="chest-panel">
+        <div class="inv-title" id="chest-title">Chest</div><div id="chest-grid"></div>
+      </div>
+    </div>
+    <div id="npc-panel" class="hidden">
+      <div id="npc-name"></div>
+      <div id="npc-text"></div>
+      <div id="npc-shop"></div>
+      <div class="row">
+        <button class="menu-btn small" id="npc-heal" style="display:none">Heal me!</button>
+        <button class="menu-btn small" id="npc-bye">Goodbye</button>
+      </div>
+    </div>
+    <div id="chat">
+      <div id="chat-log"></div>
+      <input id="chat-input" class="hidden" maxlength="200" placeholder="Press Enter to chat">
+    </div>
+    <div id="death-screen" class="hidden">
+      <div id="death-text">You were slain...</div>
+      <div id="death-timer"></div>
+    </div>
+    <div id="pause-menu" class="hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="menu-btn small" id="btn-resume">Resume</button>
+        <div class="opt-row"><span>Music</span><input type="range" id="pause-music" min="0" max="100"></div>
+        <div class="opt-row"><span>Sounds</span><input type="range" id="pause-sfx" min="0" max="100"></div>
+        <div class="hint" id="pause-code"></div>
+        <button class="menu-btn small" id="btn-quit">Save &amp; Quit</button>
+      </div>
+    </div>
+    <div id="tooltip" class="hidden"></div>
+  </div>
+</div>
+
+<script src="/shared/defs.js"></script>
+<script src="/shared/mobs.js"></script>
+<script src="/client/js/assets.js"></script>
+<script src="/client/js/audio.js"></script>
+<script src="/client/js/net.js"></script>
+<script src="/client/js/ui.js"></script>
+<script src="/client/js/game.js"></script>
+<script src="/client/js/menu.js"></script>
+<script src="/client/js/main.js"></script>
+</body>
+</html>
